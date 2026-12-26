@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수현의 명예의 전당</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #11120f;
+  --surface: #191a16;
+  --text: #eeeae0;
+  --muted: #99968c;
+  --gold: #c3a66b;
+  --line: #34342d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  height: 78px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+}
+
+.brand {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.nav-right {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.container {
+  width: 84%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero {
+  padding: 115px 0 90px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-desc {
+  margin-top: 27px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.section {
+  padding: 75px 0 110px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.section-header h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.count {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.person-card {
+  display: grid;
+  grid-template-columns: 110px 1fr 40px;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color .25s, background .25s;
+  cursor: pointer;
+}
+
+.person-card:hover {
+  border-color: var(--gold);
+  background: #202019;
+}
+
+.number {
+  font-family: 'Noto Serif KR', serif;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.person-info h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.person-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.arrow {
+  font-size: 22px;
+  color: var(--gold);
+  transition: transform .2s;
+}
+
+.person-card:hover .arrow {
+  transform: translateX(5px);
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: #77766d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 상세 페이지 */
+
+.detail-page {
+  display: none;
+  min-height: 75vh;
+  padding: 65px 0 100px;
+  animation: appear .3s ease;
+}
+
+.detail-page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back {
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 90px;
+  display: inline-block;
+}
+
+.back:hover {
+  color: var(--gold);
+}
+
+.detail-number {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.detail-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+.detail-line {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 45px 0;
+}
+
+.detail-placeholder {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .nav { padding: 0 6%; }
+  .container { width: 88%; }
+  .hero { padding: 85px 0 70px; }
+  .hero h1 { letter-spacing: -2px; }
+  .person-card {
+    grid-template-columns: 45px 1fr 20px;
+    gap: 15px;
+    padding: 22px 16px;
+  }
+  .number { font-size: 23px; }
+  .person-info h3 { font-size: 19px; }
+  .footer { padding: 25px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a href="#" class="brand" onclick="showHome()">SUHYEON.</a>
+  <div class="nav-right">HALL OF FAME</div>
+</nav>
+
+<main id="home">
+
+  <section class="hero container">
+    <div class="eyebrow">ESTABLISHED · 2026</div>
+
+    <h1>
+      기록될 가치가 있는<br>
+      <span>이름들.</span>
+    </h1>
+
+    <p class="hero-desc">
+      수현의 명예의 전당.<br>
+      특별한 이름과 그 기록을 보관하는 공간입니다.
+    </p>
+  </section>
+
+  <section class="section container">
+    <div class="section-header">
+      <h2>명예의 전당</h2>
+      <div class="count">TOTAL &nbsp; 01</div>
+    </div>
+
+    <article class="person-card" onclick="showPerson()">
+      <div class="number">01</div>
+
+      <div class="person-info">
+        <h3>김수현</h3>
+        <p>
+          명예의 전당 주인이다.<br>
+          암튼 나임
+        </p>
+      </div>
+
+      <div class="arrow">→</div>
+    </article>
+  </section>
+
+</main>
+
+<main id="detail" class="detail-page">
+  <div class="container">
+
+    <a class="back" onclick="showHome()">← &nbsp; BACK TO LIST</a>
+
+    <div class="detail-number">NO. 001 &nbsp; / &nbsp; MEMBER</div>
+
+    <h1 class="detail-title">김수현</h1>
+
+    <div class="detail-line"></div>
+
+    <!-- 추후 상세 설명 추가 -->
+
+<div class="detail-description">
+  명예의 전당 주인. 별로 말할 것도 없다.<br>
+  어울초등학교의 전교회장을 맡고 있다.<br>
+  자기 자신. 그러니까 "나"이기 때문에 그냥 넘어가겠다.
+</div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <span>SUHYEON.</span>
+  <span>HALL OF FAME © 2026</span>
+</footer>
+
+<script>
+function showPerson() {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('detail').classList.add('active');
+  history.pushState({page:'detail'}, '', '#kim');
+  window.scrollTo(0, 0);
+}
+
+function showHome() {
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('detail').classList.remove('active');
+  history.pushState({page:'home'}, '', location.pathname);
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('popstate', function() {
+  if (location.hash === '#kim') {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('detail').classList.add('active');
+  } else {
+    document.getElementById('home').style.display = 'block';
+    document.getElementById('detail').classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>
