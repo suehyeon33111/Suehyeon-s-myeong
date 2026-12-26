@@ -120,6 +120,12 @@ a {
   letter-spacing: 1px;
 }
 
+.person-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .person-card {
   display: grid;
   grid-template-columns: 110px 1fr 40px;
@@ -182,16 +188,22 @@ a {
   display: none;
   min-height: 75vh;
   padding: 65px 0 100px;
-  animation: appear .3s ease;
 }
 
 .detail-page.active {
   display: block;
+  animation: appear .3s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .back {
@@ -227,24 +239,47 @@ a {
   margin: 45px 0;
 }
 
-.detail-placeholder {
-  color: var(--muted);
-  font-size: 13px;
+.detail-description {
+  color: #c4c0b5;
+  font-size: 15px;
+  line-height: 2.3;
+  word-break: keep-all;
 }
 
 @media (max-width: 600px) {
-  .nav { padding: 0 6%; }
-  .container { width: 88%; }
-  .hero { padding: 85px 0 70px; }
-  .hero h1 { letter-spacing: -2px; }
+  .nav {
+    padding: 0 6%;
+  }
+
+  .container {
+    width: 88%;
+  }
+
+  .hero {
+    padding: 85px 0 70px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
   .person-card {
     grid-template-columns: 45px 1fr 20px;
     gap: 15px;
     padding: 22px 16px;
   }
-  .number { font-size: 23px; }
-  .person-info h3 { font-size: 19px; }
-  .footer { padding: 25px 6%; }
+
+  .number {
+    font-size: 23px;
+  }
+
+  .person-info h3 {
+    font-size: 19px;
+  }
+
+  .footer {
+    padding: 25px 6%;
+  }
 }
 </style>
 </head>
@@ -252,9 +287,11 @@ a {
 <body>
 
 <nav class="nav">
-  <a href="#" class="brand" onclick="showHome()">SUHYEON.</a>
+  <a href="#" class="brand" onclick="showHome(event)">SUHYEON.</a>
   <div class="nav-right">HALL OF FAME</div>
 </nav>
+
+<!-- 메인 페이지 -->
 
 <main id="home">
 
@@ -273,46 +310,70 @@ a {
   </section>
 
   <section class="section container">
+
     <div class="section-header">
       <h2>명예의 전당</h2>
-      <div class="count">TOTAL &nbsp; 01</div>
+      <div class="count">TOTAL &nbsp; 02</div>
     </div>
 
-    <article class="person-card" onclick="showPerson()">
-      <div class="number">01</div>
+    <div class="person-list">
 
-      <div class="person-info">
-        <h3>김수현</h3>
-        <p>
-          명예의 전당 주인이다.<br>
-          암튼 나임
-        </p>
-      </div>
+      <!-- 김수현 -->
 
-      <div class="arrow">→</div>
-    </article>
+      <article class="person-card" onclick="showPerson('kim')">
+        <div class="number">01</div>
+
+        <div class="person-info">
+          <h3>김수현</h3>
+          <p>
+            명예의 전당 주인이다.<br>
+            암튼 나임
+          </p>
+        </div>
+
+        <div class="arrow">→</div>
+      </article>
+
+      <!-- 이지훈 -->
+
+      <article class="person-card" onclick="showPerson('lee')">
+        <div class="number">02</div>
+
+        <div class="person-info">
+          <h3>이지훈</h3>
+          <p>
+            현재 내 친구 TOP 5 안에 들어가는 친구.<br>
+            성격도 꽤 착하고, 한마디로 The Best (짱)이다.
+          </p>
+        </div>
+
+        <div class="arrow">→</div>
+      </article>
+
+    </div>
   </section>
 
 </main>
+
+<!-- 상세 페이지 -->
 
 <main id="detail" class="detail-page">
   <div class="container">
 
     <a class="back" onclick="showHome()">← &nbsp; BACK TO LIST</a>
 
-    <div class="detail-number">NO. 001 &nbsp; / &nbsp; MEMBER</div>
+    <div class="detail-number" id="detail-number">
+      NO. 001 / MEMBER
+    </div>
 
-    <h1 class="detail-title">김수현</h1>
+    <h1 class="detail-title" id="detail-title">
+      김수현
+    </h1>
 
     <div class="detail-line"></div>
 
-    <!-- 추후 상세 설명 추가 -->
-
-<div class="detail-description">
-  명예의 전당 주인. 별로 말할 것도 없다.<br>
-  어울초등학교의 전교회장을 맡고 있다.<br>
-  자기 자신. 그러니까 "나"이기 때문에 그냥 넘어가겠다.
-</div>
+    <div class="detail-description" id="detail-description">
+    </div>
 
   </div>
 </main>
@@ -323,29 +384,101 @@ a {
 </footer>
 
 <script>
-function showPerson() {
+
+// 인물 데이터
+
+const people = {
+  kim: {
+    number: "001",
+    name: "김수현",
+    description:
+      "명예의 전당 주인. 별로 말할 것도 없다. 어울초등학교의 전교회장을 맡고 있다. 자기 자신. 그러니까 나이기 때문에 그냥 넘어가겠다."
+  },
+
+  lee: {
+    number: "002",
+    name: "이지훈",
+    description:
+      "현재 내 친구 TOP 5 안에 들어가는 친구. 성격도 꽤 착하고, 그냥 한마디로 The Best (짱)이다."
+  }
+};
+
+// 인물 상세 페이지 열기
+
+function showPerson(id) {
+  const person = people[id];
+
+  if (!person) return;
+
   document.getElementById('home').style.display = 'none';
-  document.getElementById('detail').classList.add('active');
-  history.pushState({page:'detail'}, '', '#kim');
+
+  const detail = document.getElementById('detail');
+  detail.classList.add('active');
+
+  document.getElementById('detail-number').textContent =
+    `NO. ${person.number} / MEMBER`;
+
+  document.getElementById('detail-title').textContent =
+    person.name;
+
+  document.getElementById('detail-description').textContent =
+    person.description;
+
+  history.pushState({page: id}, '', '#' + id);
+
   window.scrollTo(0, 0);
 }
 
-function showHome() {
+// 메인 페이지 돌아가기
+
+function showHome(event) {
+  if (event) event.preventDefault();
+
   document.getElementById('home').style.display = 'block';
   document.getElementById('detail').classList.remove('active');
-  history.pushState({page:'home'}, '', location.pathname);
+
+  history.pushState({page: 'home'}, '', location.pathname);
+
   window.scrollTo(0, 0);
 }
 
-window.addEventListener('popstate', function() {
-  if (location.hash === '#kim') {
-    document.getElementById('home').style.display = 'none';
-    document.getElementById('detail').classList.add('active');
+// 브라우저 뒤로 가기 지원
+
+function updatePageFromHash() {
+  const id = location.hash.replace('#', '');
+
+  if (people[id]) {
+    showDetailWithoutHistory(id);
   } else {
     document.getElementById('home').style.display = 'block';
     document.getElementById('detail').classList.remove('active');
   }
-});
+}
+
+function showDetailWithoutHistory(id) {
+  const person = people[id];
+
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('detail').classList.add('active');
+
+  document.getElementById('detail-number').textContent =
+    `NO. ${person.number} / MEMBER`;
+
+  document.getElementById('detail-title').textContent =
+    person.name;
+
+  document.getElementById('detail-description').textContent =
+    person.description;
+
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('popstate', updatePageFromHash);
+
+// 주소로 직접 들어왔을 때도 해당 인물 표시
+
+updatePageFromHash();
+
 </script>
 
 </body>
